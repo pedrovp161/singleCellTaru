@@ -11,20 +11,22 @@ com o symlink `data/claude` apontando para lá a partir do projeto.
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 
 # ─────────────────────────────────────────────────────────────────────────────
 # Caminhos
 # ─────────────────────────────────────────────────────────────────────────────
 
-PROJECT_ROOT = Path("/mnt/SATA/singleCellTaru")
+#: Raiz do repositório, deduzida da posição deste arquivo (funciona em qualquer clone).
+PROJECT_ROOT = Path(__file__).resolve().parents[4]
 
 #: Dados originais do usuário — SOMENTE LEITURA.
 DATA_IN = PROJECT_ROOT / "data"
 
 #: Área de escrita. Fisicamente no NVMe (ext4, ~548 GB livres); `data/claude`
 #: no projeto é um symlink para cá. O SATA é NTFS e estava com 8.7 GB livres.
-WORK_ROOT = Path("/home/pedrovp/singleCellTaru_claude")
+WORK_ROOT = Path(os.environ.get("SCTARU_WORK_ROOT", Path.home() / "singleCellTaru_claude"))
 DATA_OUT = WORK_ROOT / "data"
 FIGURES = WORK_ROOT / "figures"
 TABLES = WORK_ROOT / "tables"
@@ -53,7 +55,10 @@ PER_SAMPLE_DIRS = {
 }
 
 for _d in (DATA_OUT, FIGURES, TABLES, REPORTS):
-    _d.mkdir(parents=True, exist_ok=True)
+    try:
+        _d.mkdir(parents=True, exist_ok=True)
+    except OSError:
+        pass  # sem permissão de escrita: importação continua (só leitura)
 
 
 # ─────────────────────────────────────────────────────────────────────────────

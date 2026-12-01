@@ -22,7 +22,8 @@ from pathlib import Path
 # Caminhos
 # ─────────────────────────────────────────────────────────────────────────────
 
-PROJECT_ROOT = Path("/mnt/SATA/singleCellTaru")
+#: Raiz do repositório, deduzida da posição deste arquivo (funciona em qualquer clone).
+PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 #: Entradas — SOMENTE LEITURA.
 DATA_IN = PROJECT_ROOT / "data"
@@ -54,7 +55,7 @@ MANIFEST = DATA_OUT / "MANIFEST.jsonl"
 #: Saídas volumosas de ferramentas externas (CellBender: ~0,3–1 GB por
 #: biblioteca) ficam no NVMe; em `dataReseq` entram só os resumos.
 HEAVY_OUT = (Path(_out_override) / "heavy" if _out_override
-             else Path("/home/pedrovp/singleCellTaru_claude/reseq_raw"))
+             else Path.home() / "singleCellTaru_claude" / "reseq_raw")
 
 #: Prefixos sob os quais a escrita é permitida. `io` recusa qualquer outro.
 WRITABLE_ROOTS = (DATA_OUT, RESULTS, HEAVY_OUT)
