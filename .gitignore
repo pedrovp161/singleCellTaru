@@ -6,6 +6,5 @@
 *.pdf
 /dataReseq
 src/scripts/cache/
-src/scripts/claude/
 resultsReseq/tables
 resultsReseq/figures
